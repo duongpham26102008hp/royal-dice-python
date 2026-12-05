@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL DICE V2.1 — PYTHON EDITION</title>
+<!-- NỐI FILE CSS TỪ THƯ MỤC static/style.css -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">ROYAL DICE<small>V2.1 VIP &amp; ACADEMY</small></div>
+ <div class="nav">
+  <button class="active" onclick="showPage('home',this)">⌂ Tổng quan</button>
+  <button onclick="showPage('game',this)">🎲 Bàn Tài Xỉu</button>
+  <button onclick="showPage('profile',this)">♛ Hồ sơ VIP</button>
+  <button onclick="showPage('rank',this)">🏆 Bảng xếp hạng</button>
+  <button onclick="showPage('stats',this)">📊 Thống kê</button>
+  <button class="quest-nav" onclick="showPage('quest',this)">📚 DAILY QUEST</button>
+  <button id="adminNavBtn" style="display:none;color:#ffd27d" onclick="showPage('admin',this)">🛡️ ROYAL ADMIN</button>
+ </div>
+ <div class="sidebar-footer">ROYAL DICE V2.1<br>UNIFIED $ ECONOMY</div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+ <h2 id="pageTitle">Tổng quan</h2>
+ <div class="topbar-right">
+  <div class="top-bal-pill">💰 <span id="topBalance">193 $</span></div>
+  <span class="member-tag" id="roleBadge">✦ PREMIUM MEMBER</span>
+  <button class="btn btn-sm secondary" onclick="openAdminAuthModal()">🔑 Admin Mode</button>
+ </div>
+</div>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="balance">
+  <div><small class="muted">SỐ DƯ HIỆN TẠI (THỐNG NHẤT $)</small><br>
+   <strong id="homeBalance">193 $</strong></div>
+  <span class="badge" id="homeVIP">BRONZE VIP</span>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <div class="stat"><small>TỔNG VÁN</small><strong id="sGames">0</strong></div>
+  <div class="stat"><small>THẮNG</small><strong id="sWins">0</strong></div>
+  <div class="stat"><small>THUA</small><strong id="sLoss">0</strong></div>
+  <div class="stat"><small>WIN RATE</small><strong id="sRate">0%</strong></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">♛ THẺ THÀNH VIÊN VIP</div>
+  <div class="vip-card">
+   <div class="muted">ROYAL MEMBERSHIP</div>
+   <div class="vip-level" id="homeLevel">BRONZE</div>
+   <p class="muted">PLAYER: <b id="homeName">Royal Player</b></p>
+   <div class="progress"><div id="homeProgress"></div></div>
+   <small id="homeXP">0 XP (Game: 0 | Học tập: 0)</small>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title">📚 TIẾN TRÌNH HỌC TẬP &amp; NHIỆM VỤ HÔM NAY</div>
+  <div class="grid">
+   <div class="stat"><small>KIẾM TỪ NHIỆM VỤ</small><strong id="homeQuestEarned">0 $</strong></div>
+   <div class="stat"><small>XP HỌC TẬP</small><strong id="homeStudyXP">0 XP</strong></div>
+   <div class="stat"><small>DAILY QUEST HÔM NAY</small><strong id="homeDailyProg">0/5</strong></div>
+   <div class="stat"><small>TỪ VỰNG ĐÃ HỌC</small><strong id="homeVocabCount">0</strong></div>
+  </div>
+  <button class="btn" onclick="document.querySelector('.quest-nav').click()">VÀO HỌC VIỆN &amp; NHẬN THƯỞNG $</button>
+ </div>
+ <div class="panel">
+  <div class="section-title">🤖 ĐỐI THỦ MÔ PHỎNG</div>
+  <div class="bot-grid">
+   <div class="bot"><strong>BOT ALPHA</strong><p class="muted">Điểm: <span id="alphaMoney">500 $</span></p></div>
+   <div class="bot"><strong>BOT BETA</strong><p class="muted">Điểm: <span id="betaMoney">800 $</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- GAME -->
+<section class="page" id="game">
+ <div class="panel">
+  <div class="section-title">🎲 ROYAL DICE TABLE</div>
+  <div class="balance">
+   <div><small class="muted">SỐ DƯ</small><br>
+   <strong id="gameBalance">193 $</strong></div>
+   <span class="badge">VIRTUAL $</span>
+  </div>
+  <div class="dice">
+   <div class="die" id="d1">?</div>
+   <div class="die" id="d2">?</div>
+   <div class="die" id="d3">?</div>
+  </div>
+  <p style="text-align:center" class="gold">TỔNG ĐIỂM: <b id="total">?</b></p>
+  <div class="game-choice">
+   <button class="choice tai" id="tai" onclick="play('TAI')">TÀI<small style="display:block">11–17</small></button>
+   <button class="choice xiu" id="xiu" onclick="play('XIU')">XỈU<small style="display:block">4–10</small></button>
+  </div>
+  <div class="section-title" style="margin-top:25px">MỨC CƯỢC</div>
+  <div class="bets">
+   <button onclick="setBet(10,this)">10 $</button>
+   <button onclick="setBet(20,this)">20 $</button>
+   <button onclick="setBet(50,this)">50 $</button>
+   <button onclick="setBet(100,this)">100 $</button>
+   <button onclick="setBet(1000,this)">1000 $</button>
+  </div>
+  <input type="number" id="custom" min="1" step="1" placeholder="Nhập điểm cược tùy chỉnh">
+  <div id="result">CHỌN CƯỢC ĐỂ BẮT ĐẦU</div>
+  <p class="muted">Thắng: hoàn tiền gốc + thưởng 2 lần tiền cược. Thua: mất tiền cược.</p>
+ </div>
+ <div class="panel">
+  <div class="section-title">ĐỐI THỦ BOT</div>
+  <div class="bot-grid">
+   <div class="bot"><strong>ALPHA</strong><p id="aStatus" class="muted">Đang chờ</p></div>
+   <div class="bot"><strong>BETA</strong><p id="bStatus" class="muted">Đang chờ</p></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title">ROYAL JACKPOT</div>
+  <h2 class="gold" id="pot">10,000 $</h2>
+  <p class="muted" id="potStatus">Đang tích lũy</p>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="panel">
+  <div class="section-title">HỒ SƠ NGƯỜI CHƠI</div>
+  <div class="vip-card">
+   <div class="muted">ROYAL PLAYER CARD</div>
+   <div class="vip-level" id="profileLevel">BRONZE</div>
+   <h2 id="profileName">Royal Player</h2>
+   <span class="badge">✦ MEMBER</span>
+  </div>
+  <p class="muted" style="margin-top:14px">Tên nhân vật</p>
+  <input id="nameInput" maxlength="24" placeholder="Nhập tên nhân vật">
+  <button class="btn" onclick="saveName()">LƯU HỒ SƠ</button>
+ </div>
+ <div class="panel">
+  <div class="section-title">TIẾN TRÌNH VIP &amp; PHÂN TÁCH XP</div>
+  <h2 class="gold" id="profileXP">0 XP</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+   <div class="stat"><small>XP CHƠI GAME</small><strong id="profGameXP">0 XP</strong></div>
+   <div class="stat"><small>XP HỌC TẬP</small><strong id="profStudyXP">0 XP</strong></div>
+   <div class="stat"><small>TỔNG XP VIP</small><strong id="profTotalXP">0 XP</strong></div>
+  </div>
+  <div class="progress"><div id="profileProgress"></div></div>
+  <p id="nextVIP" class="muted"></p>
+  <p class="muted">Quy tắc: Tổng XP VIP = XP Chơi Game (10 XP/ván) + XP Học Tập (từ các Học viện &amp; Nhiệm vụ).</p>
+ </div>
+</section>
+
+<!-- RANK -->
+<section class="page" id="rank">
+ <div class="panel">
+  <div class="section-title">🏆 ROYAL LEADERBOARD</div>
+  <table>
+   <thead><tr><th>HẠNG</th><th>NGƯỜI CHƠI</th><th>VIP</th><th>ĐIỂM ($)</th></tr></thead>
+   <tbody id="ranking"></tbody>
+  </table>
+  <p class="muted">Thứ hạng dựa trên số dư điểm ảo $ hiện tại.</p>
+ </div>
+</section>
+
+<!-- STATS -->
+<section class="page" id="stats">
+ <div class="grid">
+  <div class="stat"><small>TỔNG VÁN</small><strong id="stGames">0</strong></div>
+  <div class="stat"><small>TỔNG THẮNG</small><strong id="stWins">0</strong></div>
+  <div class="stat"><small>TỔNG THUA</small><strong id="stLoss">0</strong></div>
+  <div class="stat"><small>WIN RATE</small><strong id="stRate">0%</strong></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">💰 LỊCH SỬ NHẬN THƯỞNG NHIỆM VỤ &amp; HỌC TẬP ($)</div>
+  <div class="history" id="rewardHistory"><p class="muted">Chưa có giao dịch thưởng.</p></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">🎲 LỊCH SỬ VÁN TÀI XỈU GẦN ĐÂY</div>
+  <div class="history" id="history"><p class="muted">Chưa có ván.</p></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">KẾT QUẢ TÀI / XỈU</div>
+  <p>Tài: <b id="taiCount">0</b></p>
+  <p>Xỉu: <b id="xiuCount">0</b></p>
+ </div>
+</section>
+
+<!-- DAILY QUEST & ACADEMIES (V2.1) -->
+<section class="page" id="quest">
+ <div class="sec-banner">
+  🛡️ <b>Chế độ kiến trúc V2.1:</b> Toàn bộ phần thưởng sử dụng đơn vị duy nhất <b>$</b> và cộng trực tiếp vào <code>data.balance</code>. Giao dịch được gắn <code>txId</code> chống nhận lặp. Để chống gian lận tuyệt đối ở môi trường thực tế, hãy kết nối Backend API (xem hướng dẫn cuối trang).
+ </div>
+
+ <!-- 6 Chỉ số tổng quan Daily Quest -->
+ <div class="grid-6">
+  <div class="stat"><small>SỐ DƯ HIỆN TẠI</small><strong id="qBalance">193 $</strong></div>
+  <div class="stat"><small>NHIỆM VỤ ĐÃ HOÀN THÀNH</small><strong id="qTotalDone">0</strong></div>
+  <div class="stat"><small>TỔNG $ KIẾM TỪ NHIỆM VỤ</small><strong id="qTotalEarned">0 $</strong></div>
+  <div class="stat"><small>TỔNG XP HỌC TẬP</small><strong id="qStudyXP">0 XP</strong></div>
+  <div class="stat"><small>TIẾN TRÌNH HÔM NAY</small><strong id="qTodayProg">0 / 5</strong></div>
+  <div class="stat"><small>NHIỆM VỤ CÒN LẠI</small><strong id="qRemaining">5</strong></div>
+ </div>
+
+ <!-- BA HỌC VIỆN CHÍNH -->
+ <div class="panel">
+  <div class="section-title">
+   <span>🏛️ BA HỌC VIỆN HOÀNG GIA (CHỌN ĐỂ HỌC &amp; KIẾM $)</span>
+   <span class="muted">Di chuột (PC) hoặc nhấn nút ⓘ (Mobile) để xem chi tiết</span>
+  </div>
+  <div class="academy-grid">
+   <!-- ENGLISH ACADEMY -->
+   <div class="academy-card" id="card-english" onclick="handleAcademyCardClick(event,'english')">
+    <div class="academy-tooltip">
+     <h4>📘 ENGLISH ACADEMY</h4>
+     <p id="tip-eng-text">Khám phá từ vựng tiếng Anh chuẩn IPA, học ngữ pháp từ cơ bản đến nâng cao. Hoàn thành bài học để nhận 50 $ và 20 XP.</p>
+     <ul>
+      <li>Nội dung: Từ vựng 8 chủ đề, 12 chuyên đề Ngữ pháp, 7 dạng bài tập</li>
+      <li>Cấp độ: Beginner → Advanced</li>
+      <li>Ước tính: 3–5 phút / bài học</li>
+     </ul>
+    </div>
+    <div>
+     <div class="academy-banner banner-eng"><span>📘</span><span class="badge">5 LEVELS</span></div>
+     <h3 class="academy-title">ENGLISH ACADEMY – HỌC TIẾNG ANH</h3>
+     <p class="academy-desc">Chinh phục tiếng Anh qua hàng nghìn từ vựng, bài tập ngữ pháp và thử thách thực tế. Mỗi bài học hoàn thành sẽ giúp bạn nâng cao kiến thức và kiếm thêm tiền trong ROYAL DICE.</p>
+     <div class="academy-meta">
+      <span class="pill-tag">Vocabulary &amp; Grammar</span>
+      <span class="pill-tag pill-gold" id="badge-eng-reward">+20$ ~ +50$</span>
+      <span class="pill-tag">⏱ ~4 phút</span>
+     </div>
+    </div>
+    <div class="academy-actions">
+     <button class="btn" style="flex:1" onclick="event.stopPropagation();openAcademy('english')">VÀO HỌC</button>
+     <button class="btn secondary btn-sm" onclick="event.stopPropagation();toggleCardTip('card-english')" title="Xem thông tin">ⓘ</button>
+    </div>
+   </div>
+
+   <!-- HISTORY ACADEMY -->
+   <div class="academy-card" id="card-history" onclick="handleAcademyCardClick(event,'history')">
+    <div class="academy-tooltip">
+     <h4>🏺 HISTORY ACADEMY</h4>
+     <p>Khám phá lịch sử Việt Nam, Trung Quốc, Nga và Anh qua dòng thời gian, nhân vật và thử thách sử học.</p>
+     <ul>
+      <li>Nội dung: Bài đọc có nguồn tham khảo, Dòng thời gian, Trắc nghiệm &amp; Đúng/Sai</li>
+      <li>Phân biệt rõ sự kiện xác nhận &amp; vấn đề còn tranh luận</li>
+      <li>Ước tính: 4–6 phút / chuyên đề</li>
+     </ul>
+    </div>
+    <div>
+     <div class="academy-banner banner-his"><span>🏺</span><span class="badge">4 QUỐC GIA</span></div>
+     <h3 class="academy-title">HISTORY ACADEMY – HỌC LỊCH SỬ</h3>
+     <p class="academy-desc">Khám phá lịch sử thế giới, tìm hiểu các nền văn minh, triều đại, nhân vật và sự kiện quan trọng. Vượt qua những thử thách kiến thức để nhận phần thưởng.</p>
+     <div class="academy-meta">
+      <span class="pill-tag">VN • TQ • Nga • Anh</span>
+      <span class="pill-tag pill-gold" id="badge-his-reward">+30$ ~ +50$</span>
+      <span class="pill-tag">⏱ ~5 phút</span>
+     </div>
+    </div>
+    <div class="academy-actions">
+     <button class="btn" style="flex:1" onclick="event.stopPropagation();openAcademy('history')">VÀO HỌC</button>
+     <button class="btn secondary btn-sm" onclick="event.stopPropagation();toggleCardTip('card-history')" title="Xem thông tin">ⓘ</button>
+    </div>
+   </div>
+
+   <!-- MATH ACADEMY -->
+   <div class="academy-card" id="card-math" onclick="handleAcademyCardClick(event,'math')">
+    <div class="academy-tooltip">
+     <h4>📐 MATH ACADEMY</h4>
+     <p>Rèn luyện tính nhẩm, phân số, phần trăm, phương trình, xác suất và tư duy logic với bộ sinh đề tự động kiểm chứng đáp án.</p>
+     <ul>
+      <li>Nội dung: Tính nhanh, Đại số, Phương trình, Hình học, Xác suất, Logic</li>
+      <li>Có lời giải từng bước chi tiết cho mọi bài toán</li>
+      <li>Ước tính: 3–5 phút / thử thách</li>
+     </ul>
+    </div>
+    <div>
+     <div class="academy-banner banner-mth"><span>📐</span><span class="badge">AUTO GENERATOR</span></div>
+     <h3 class="academy-title">MATH ACADEMY – HỌC TOÁN</h3>
+     <p class="academy-desc">Phát triển tư duy logic, khả năng tính toán và giải quyết vấn đề qua những thử thách toán học có lời giải từng bước.</p>
+     <div class="academy-meta">
+      <span class="pill-tag">Đại số • Xác suất • Logic</span>
+      <span class="pill-tag pill-gold" id="badge-mth-reward">+30$ ~ +50$</span>
+      <span class="pill-tag">⏱ ~4 phút</span>
+     </div>
+    </div>
+    <div class="academy-actions">
+     <button class="btn" style="flex:1" onclick="event.stopPropagation();openAcademy('math')">VÀO HỌC</button>
+     <button class="btn secondary btn-sm" onclick="event.stopPropagation();toggleCardTip('card-math')" title="Xem thông tin">ⓘ</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- KHU VỰC TƯƠNG TÁC HỌC VIỆN (MỞ KHI CHỌN 1 TRONG 3 THẺ) -->
+  <div id="academyWorkspace" style="display:none;margin-top:16px"></div>
+ </div>
+
+ <!-- HAI TAB NHIỆM VỤ: DAILY QUEST & MAIN QUEST -->
+ <div class="panel">
+  <div class="subtabs">
+   <button class="subtab-btn active" id="tabDailyBtn" onclick="switchQuestTab('daily')">📅 DAILY QUEST – NHIỆM VỤ HÀNG NGÀY</button>
+   <button class="subtab-btn" id="tabMainBtn" onclick="switchQuestTab('main')">👑 MAIN QUEST – NHIỆM VỤ DÀI HẠN</button>
+  </div>
+  <div id="dailyQuestPane">
+   <p class="muted" style="margin-top:0">Làm mới tự động theo ngày (<span id="dailyDateLabel"></span>). Hoàn thành điều kiện và nhấn <b>CLAIM REWARD</b> để nhận <b>$</b> trực tiếp vào số dư.</p>
+   <div class="quest-list" id="dailyQuestList"></div>
+  </div>
+  <div id="mainQuestPane" style="display:none">
+   <p class="muted" style="margin-top:0">Chuỗi nhiệm vụ dài hạn không bị đặt lại mỗi ngày. Hoàn thành từng chương để nhận thưởng lớn và huy hiệu thành tựu.</p>
+   <div id="mainQuestList"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ROYAL ADMIN PANEL -->
+<section class="page" id="admin">
+ <div class="panel">
+  <div class="section-title">
+   <span>🛡️ ROYAL ADMIN PANEL — QUẢN TRỊ HỆ THỐNG &amp; HỌC VIỆN</span>
+   <button class="btn btn-sm danger" onclick="logoutAdmin()">THOÁT QUYỀN ADMIN</button>
+  </div>
+  <div class="subtabs">
+   <button class="subtab-btn active" onclick="switchAdminTab('rewards',this)">💰 Mức thưởng $</button>
+   <button class="subtab-btn" onclick="switchAdminTab('vocab',this)">📘 Từ vựng English</button>
+   <button class="subtab-btn" onclick="switchAdminTab('questions',this)">❓ Ngân hàng Câu hỏi</button>
+   <button class="subtab-btn" onclick="switchAdminTab('historyAdmin',this)">🏺 Nội dung Lịch sử</button>
+   <button class="subtab-btn" onclick="switchAdminTab('questsAdmin',this)">🎯 Quản lý Quest</button>
+   <button class="subtab-btn" onclick="switchAdminTab('audit',this)">📜 Nhật ký &amp; Backup</button>
+  </div>
+  <div id="adminTabContent"></div>
+ </div>
+</section>
+
+<div class="panel">
+ <div class="section-title">⚙ CÀI ĐẶT DỮ LIỆU</div>
+ <p class="muted">Tiến trình được lưu trên trình duyệt hiện tại (tương thích dữ liệu ROYAL DICE V2.0). Không quy đổi ra tiền thật.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">
+  <button class="btn secondary" onclick="exportBackup()">SAO LƯU DỮ LIỆU (JSON)</button>
+  <button class="btn secondary" onclick="document.getElementById('importFile').click()">PHỤC HỒI DỮ LIỆU</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+  <button class="btn secondary" onclick="resetAll()">RESET TOÀN BỘ GAME</button>
+ </div>
+</div>
+</main>
+</div>
+
+<!-- MODAL XÁC THỰC ADMIN -->
+<div class="modal-backdrop" id="adminModal">
+ <div class="modal-box">
+  <div class="section-title">🔑 XÁC THỰC QUYỀN ROYAL ADMIN</div>
+  <p class="muted">Lưu ý bảo mật: Ở môi trường Production, xác thực ADMIN được xử lý bằng JWT/Session trên Backend Server. Trong bản Prototype này, bạn có thể nhập mã PIN quản trị (mặc định: <code>ROYAL2026</code>) để mở khóa giao diện quản trị.</p>
+  <input type="password" id="adminPinInput" placeholder="Nhập mã xác thực Admin (ROYAL2026)">
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+   <button class="btn secondary" onclick="closeAdminModal()">Hủy</button>
+   <button class="btn" onclick="verifyAdminPin()">Xác nhận</button>
+  </div>
+ </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NỐI FILE JAVASCRIPT TỪ THƯ MỤC static/app.js -->
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
