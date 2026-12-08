@@ -45,7 +45,18 @@ const DEFAULT_ENGLISH_QUESTIONS = [
  {id:'eq4',type:'mcq',grammar:'Câu bị động',level:'Intermediate',q:'The new bridge _____ by engineers next year.',options:['will build','will be built','is building','built'],answer:1,explain:'Chủ ngữ "The new bridge" chịu tác động của hành động xây dựng ở tương lai ("next year") nên dùng bị động thì tương lai đơn: will be + V3/ed ("will be built").',active:true},
  {id:'eq5',type:'mcq',grammar:'Mệnh đề quan hệ',level:'Upper Intermediate',q:'The scholar _____ research won the royal prize is from Hanoi.',options:['who','whom','whose','which'],answer:2,explain:'"whose" là đại từ quan hệ chỉ sự sở hữu đứng trước danh từ "research" (nghiên cứu của học giả đó).',active:true},
  {id:'eq6',type:'fill',grammar:'Giới từ',level:'Elementary',q:'Điền giới từ đúng: He is very interested _____ world history.',answerText:'in',explain:'Cấu trúc cố định: "to be interested in + N/V-ing" (quan tâm, hứng thú với điều gì).',active:true},
- {id:'eq7',type:'mcq',grammar:'Tìm lỗi sai trong câu',level:'Upper Intermediate',q:'Tìm lỗi sai: "Each of the students have submitted their essay on time."',options:['Each of','the students','have submitted','on time'],answer:2,explain:'Chủ ngữ chính là "Each" (số ít), vì vậy động từ phải chia số ít là "has submitted" thay vì "have submitted".',active:true}
+ {id:'eq7',type:'mcq',grammar:'Tìm lỗi sai trong câu',level:'Upper Intermediate',q:'Tìm lỗi sai: \"Each of the students have submitted their essay on time.\"',options:['Each of','the students','have submitted','on time'],answer:2,explain:'Chủ ngữ chính là \"Each\" (số ít), vì vậy động từ phải chia số ít là \"has submitted\" thay vì \"have submitted\".',active:true},
+ {id:'toeic_v1',type:'mcq',grammar:'TOEIC Vocabulary – Business',level:'Beginner',q:'The company will _____ a new branch in Singapore next year.',options:['establish','attend','reserve','deliver'],answer:0,explain:'Establish = thành lập. Cụm establish a branch nghĩa là thành lập chi nhánh.',active:true},
+ {id:'toeic_v2',type:'mcq',grammar:'TOEIC Vocabulary – Office',level:'Intermediate',q:'Please _____ the attached document before the meeting.',options:['review','repair','recruit','replace'],answer:0,explain:'Review a document = xem xét/đọc rà soát tài liệu trước cuộc họp.',active:true},
+ {id:'toeic_v3',type:'mcq',grammar:'TOEIC Vocabulary – Travel',level:'Beginner',q:'Passengers should arrive at the airport at least two hours _____ departure.',options:['before','among','during','until'],answer:0,explain:'Before departure = trước giờ khởi hành. Departure là danh từ: sự khởi hành.',active:true},
+ {id:'toeic_v4',type:'mcq',grammar:'TOEIC Vocabulary – Finance',level:'Intermediate',q:'The finance department will _____ the annual budget next week.',options:['finalize','commute','decorate','operate'],answer:0,explain:'Finalize the budget = hoàn tất/chốt ngân sách.',active:true},
+ {id:'toeic_v5',type:'mcq',grammar:'TOEIC Vocabulary – Recruitment',level:'Intermediate',q:'Applicants must submit a _____ resume with their application.',options:['current','recently','currently','currency'],answer:0,explain:'Current là tính từ, bổ nghĩa cho resume. Current resume = sơ yếu lý lịch cập nhật/hiện tại.',active:true},
+ {id:'toeic_v6',type:'mcq',grammar:'TOEIC Vocabulary – Customer Service',level:'Intermediate',q:'We apologize for any _____ caused by the delayed shipment.',options:['inconvenience','convenient','inconveniently','convenience'],answer:0,explain:'Sau any cần danh từ. Inconvenience = sự bất tiện; cụm common: apologize for any inconvenience.',active:true},
+ {id:'toeic_c1',type:'mcq',grammar:'TOEIC Collocations – Meetings',level:'Beginner',q:'The director will _____ a meeting to discuss the proposal.',options:['hold','make','do','take'],answer:0,explain:'Hold a meeting = tổ chức/cuộc họp. Đây là collocation thường gặp trong TOEIC.',active:true},
+ {id:'toeic_c2',type:'mcq',grammar:'TOEIC Collocations – Business',level:'Intermediate',q:'Our company is looking forward to _____ a long-term partnership.',options:['establish','establishing','established','establishment'],answer:1,explain:'Look forward to + V-ing/N. Vì vậy chọn establishing.',active:true},
+ {id:'toeic_c3',type:'mcq',grammar:'TOEIC Fixed Expressions – Workplace',level:'Intermediate',q:'All employees are required to _____ the deadline.',options:['meet','reach to','make','arrive'],answer:0,explain:'Meet a deadline = hoàn thành đúng hạn. Không dùng make/arrive a deadline.',active:true},
+ {id:'toeic_c4',type:'mcq',grammar:'TOEIC Collocations – Reports',level:'Intermediate',q:'The marketing team will _____ a detailed report on sales trends.',options:['prepare','pay','attend','depend'],answer:0,explain:'Prepare a report = chuẩn bị/lập báo cáo.',active:true},
+ {id:'toeic_c5',type:'mcq',grammar:'TOEIC Fixed Expressions – Communication',level:'Advanced',q:'If you have any questions, please do not hesitate to _____ us.',options:['contact','contacting','contacted','to contacting'],answer:0,explain:'Do not hesitate to + động từ nguyên mẫu. Contact us = liên hệ với chúng tôi.',active:true}
 ];
 
 const DEFAULT_HISTORY_CONTENT = {
@@ -224,6 +235,7 @@ const initial = {
  englishQuestions: JSON.parse(JSON.stringify(DEFAULT_ENGLISH_QUESTIONS)),
  historyContent: JSON.parse(JSON.stringify(DEFAULT_HISTORY_CONTENT)),
  customMathQuestions: [],
+ mathStats: {correct:0, wrong:0, timeout:0},
  engShuffle: true,
  mathConfig: {
   timeLimit: 10,
@@ -250,9 +262,14 @@ try{
   if(!Array.isArray(data.rewardHistory)) data.rewardHistory = [];
   if(!Array.isArray(data.adminAuditLogs)) data.adminAuditLogs = [];
   data.lifetimeStats = {...initial.lifetimeStats, ...(parsed.lifetimeStats||{})};
+  data.mathStats = {...initial.mathStats, ...(parsed.mathStats||{})};
+  if(!Array.isArray(data.customMathQuestions)) data.customMathQuestions = [];
+  data.customMathQuestions.forEach((q,i)=>{ if(!q.id) q.id = `mq_migrated_${i}_${Date.now()}`; if(!q.difficulty) q.difficulty='medium'; });
   data.rewardConfig = {...DEFAULT_REWARD_CONFIG, ...(parsed.rewardConfig||{})};
   if(!Array.isArray(data.vocabList) || !data.vocabList.length) data.vocabList = JSON.parse(JSON.stringify(DEFAULT_VOCAB));
   if(!Array.isArray(data.englishQuestions) || !data.englishQuestions.length) data.englishQuestions = JSON.parse(JSON.stringify(DEFAULT_ENGLISH_QUESTIONS));
+  const existingEnglishIds = new Set(data.englishQuestions.map(q=>q.id));
+  DEFAULT_ENGLISH_QUESTIONS.forEach(q=>{ if(!existingEnglishIds.has(q.id)) data.englishQuestions.push(JSON.parse(JSON.stringify(q))); });
   if(!data.historyContent) data.historyContent = JSON.parse(JSON.stringify(DEFAULT_HISTORY_CONTENT));
   data.engShuffle = typeof parsed.engShuffle === 'boolean' ? parsed.engShuffle : true;
   data.mathConfig = {...initial.mathConfig, ...(parsed.mathConfig||{})};
@@ -456,6 +473,11 @@ function rate(){
 }
 
 function showPage(page, button){
+ if(page !== 'quest' && activeAcademy){
+  if(typeof stopMathTimer === 'function') stopMathTimer();
+  activeAcademy = null;
+  const academyWs = $('academyWorkspace'); if(academyWs) academyWs.style.display='none';
+ }
  if(page === 'admin' && !isAdminAuthenticated){
   openAdminAuthModal();
   return;
@@ -1159,8 +1181,13 @@ let mathSessionCorrect = 0;
 let mathAnswered = false;
 let mathTimerInterval = null;
 let mathTimeLeft = 10;
+let mathTimerStartedAt = 0;
+let mathTimerToken = 0;
+let mathDifficulty = 'easy';
 
 function stopMathTimer(){
+ mathTimerToken++;
+
  if(mathTimerInterval){
   clearInterval(mathTimerInterval);
   mathTimerInterval = null;
@@ -1172,8 +1199,10 @@ function startMathTimer(){
  const limit = Math.max(3, Number(data.mathConfig?.timeLimit) || 10);
  mathTimeLeft = limit;
  const startTime = Date.now();
-
+ mathTimerStartedAt = startTime;
+ const token = ++mathTimerToken;
  mathTimerInterval = setInterval(()=>{
+  if(token !== mathTimerToken) return;
   if(mathAnswered || activeAcademy !== 'math'){
    stopMathTimer();
    return;
@@ -1202,8 +1231,13 @@ function startMathTimer(){
 }
 
 function handleMathTimeout(){
- if(mathAnswered) return;
+ if(mathAnswered || !currentMathProblem || activeAcademy !== 'math') return;
  mathAnswered = true;
+ stopMathTimer();
+ ensureDailyReset();
+ data.mathStats.timeout = (Number(data.mathStats.timeout)||0) + 1;
+ const timeoutStat=$('mathStatTimeout'); if(timeoutStat) timeoutStat.textContent=data.mathStats.timeout;
+ save();
  const inp = $('mathAnswerInput');
  const btn = $('mathSubmitBtn');
  if(inp) inp.disabled = true;
@@ -1222,32 +1256,36 @@ function handleMathTimeout(){
 }
 
 function nextMathProblem(){
- currentMathProblem = generateVerifiedMathProblem(mathCategory);
+ stopMathTimer();
+ currentMathProblem = generateVerifiedMathProblem(mathCategory, mathDifficulty);
  mathAnswered = false;
  renderMathAcademy();
 }
 
-function generateVerifiedMathProblem(cat){
+function generateVerifiedMathProblem(cat, difficulty='easy'){
  const enabled = (data.mathConfig?.enabledCategories && data.mathConfig.enabledCategories.length)
   ? data.mathConfig.enabledCategories
   : ['Tính nhẩm','Phân số & Phần trăm','Đại số & Phương trình','Hình học','Xác suất & Logic'];
 
- const chosenCat = (cat && cat !== 'ALL' && enabled.includes(cat))
+ const customCats = [...new Set((data.customMathQuestions||[]).filter(q=>q.active!==false).map(q=>q.category))];
+ const chosenCat = (cat && cat !== 'ALL' && (enabled.includes(cat) || customCats.includes(cat)))
   ? cat
   : enabled[Math.floor(Math.random() * enabled.length)];
 
- const customPool = (data.customMathQuestions||[]).filter(q => q.active !== false && (cat==='ALL' || q.category===cat));
- if(customPool.length && Math.random() < 0.35){
+ const customPool = (data.customMathQuestions||[]).filter(q => q.active !== false && typeof q.question==='string' && q.question.trim() && Number.isFinite(Number(q.answer)) && typeof (q.steps||q.explain)==='string' && (cat==='ALL' || q.category===cat) && (!q.difficulty || q.difficulty===difficulty));
+ if(customPool.length && (cat !== 'ALL' || Math.random() < 0.35)){
   const pick = customPool[Math.floor(Math.random()*customPool.length)];
   return {...pick};
  }
 
  if(chosenCat === 'Tính nhẩm'){
-  const a = Math.floor(Math.random()*45) + 15;
-  const b = Math.floor(Math.random()*35) + 12;
-  const c = Math.floor(Math.random()*20) + 5;
+  const ranges = {easy:[8,8,5],medium:[30,25,15],hard:[90,70,50]};
+  const [ra,rb,rc] = ranges[difficulty] || ranges.easy;
+  const a = Math.floor(Math.random()*ra) + 2;
+  const b = Math.floor(Math.random()*rb) + 2;
+  const c = Math.floor(Math.random()*rc) + 1;
   const ans = a * b - c;
-  if(!Number.isFinite(ans)) return generateVerifiedMathProblem('Tính nhẩm');
+  if(!Number.isFinite(ans)) return generateVerifiedMathProblem('Tính nhẩm', difficulty);
   return {
    category: chosenCat,
    question: `Tính giá trị biểu thức: ${a} × ${b} − ${c} = ?`,
@@ -1256,8 +1294,8 @@ function generateVerifiedMathProblem(cat){
   };
  }
  if(chosenCat === 'Phân số & Phần trăm'){
-  const base = (Math.floor(Math.random()*18) + 2) * 50;
-  const pctList = [10, 15, 20, 25, 30, 40];
+  const base = (Math.floor(Math.random()*(difficulty==='hard'?90:difficulty==='medium'?35:18)) + 2) * (difficulty==='hard'?100:50);
+  const pctList = difficulty==='hard' ? [12,18,22,35,45,60] : [10, 15, 20, 25, 30, 40];
   const pct = pctList[Math.floor(Math.random()*pctList.length)];
   const ans = (base * pct) / 100;
   return {
@@ -1268,11 +1306,12 @@ function generateVerifiedMathProblem(cat){
   };
  }
  if(chosenCat === 'Đại số & Phương trình'){
-  const x = Math.floor(Math.random()*19) + 2;
-  const a = Math.floor(Math.random()*8) + 2;
-  const b = Math.floor(Math.random()*25) + 3;
+  const cap = difficulty==='hard'?60:difficulty==='medium'?30:19;
+  const x = Math.floor(Math.random()*cap) + 2;
+  const a = Math.floor(Math.random()*(difficulty==='hard'?18:8)) + 2;
+  const b = Math.floor(Math.random()*(difficulty==='hard'?80:25)) + 3;
   const rhs = a * x + b;
-  if((rhs - b) / a !== x) return generateVerifiedMathProblem('Đại số & Phương trình');
+  if((rhs - b) / a !== x) return generateVerifiedMathProblem('Đại số & Phương trình', difficulty);
   return {
    category: chosenCat,
    question: `Giải phương trình tìm x: ${a}x + ${b} = ${rhs}`,
@@ -1281,8 +1320,9 @@ function generateVerifiedMathProblem(cat){
   };
  }
  if(chosenCat === 'Hình học'){
-  const w = Math.floor(Math.random()*15) + 4;
-  const h = Math.floor(Math.random()*15) + 4;
+  const sideRange = difficulty==='hard'?45:difficulty==='medium'?25:15;
+  const w = Math.floor(Math.random()*sideRange) + 4;
+  const h = Math.floor(Math.random()*sideRange) + 4;
   const area = w * h;
   return {
    category: chosenCat,
@@ -1291,14 +1331,15 @@ function generateVerifiedMathProblem(cat){
    steps: `Bước 1: Áp dụng công thức diện tích hình chữ nhật S = dài × rộng.\nBước 2: S = ${w} × ${h} = ${area} (cm²).`
   };
  }
- const red = Math.floor(Math.random()*4) + 2;
- const blue = 10 - red;
- const pct = red * 10;
+ const total = difficulty==='hard'?20:10;
+ const red = Math.floor(Math.random()*(total/2-1)) + 2;
+ const blue = total - red;
+ const pct = Math.round(red/total*100);
  return {
   category: 'Xác suất & Logic',
-  question: `Một hộp có ${red} viên bi đỏ và ${blue} viên bi xanh (tổng 10 viên). Lấy ngẫu nhiên 1 viên bi, xác suất (%) lấy được bi đỏ là bao nhiêu?`,
+  question: `Một hộp có ${red} viên bi đỏ và ${blue} viên bi xanh (tổng ${total} viên). Lấy ngẫu nhiên 1 viên bi, xác suất (%) lấy được bi đỏ là bao nhiêu?`,
   answer: pct,
-  steps: `Bước 1: Tổng số kết quả có thể xảy ra là ${red} + ${blue} = 10.\nBước 2: Xác suất lấy bi đỏ = ${red}/10 = ${pct}%.`
+  steps: `Bước 1: Tổng số kết quả có thể xảy ra là ${red} + ${blue} = ${total}.\nBước 2: Xác suất lấy bi đỏ = ${red}/${total} × 100% = ${pct}%.`
  };
 }
 
@@ -1307,11 +1348,13 @@ function renderMathAcademy(){
   ? data.mathConfig.enabledCategories
   : ['Tính nhẩm','Phân số & Phần trăm','Đại số & Phương trình','Hình học','Xác suất & Logic'];
 
- if(mathCategory !== 'ALL' && !enabled.includes(mathCategory)) mathCategory = 'ALL';
+ const enabledCustomCats = (data.customMathQuestions||[]).filter(q=>q.active!==false).map(q=>q.category);
+ if(mathCategory !== 'ALL' && !enabled.includes(mathCategory) && !enabledCustomCats.includes(mathCategory)) mathCategory = 'ALL';
  if(!currentMathProblem) currentMathProblem = generateVerifiedMathProblem(mathCategory);
 
  const ws = $('academyWorkspace');
- const cats = ['ALL', ...enabled];
+ const customCats = [...new Set((data.customMathQuestions||[]).filter(q=>q.active!==false).map(q=>q.category).filter(Boolean))];
+ const cats = ['ALL', ...new Set([...enabled, ...customCats])];
  const targetQ = Math.max(1, Number(data.mathConfig?.questionsPerSession) || 10);
  const limitSec = Math.max(3, Number(data.mathConfig?.timeLimit) || 10);
 
@@ -1332,11 +1375,13 @@ function renderMathAcademy(){
      </select>
     </div>
     <div class="gold">Đúng trong phiên: <b>${mathSessionCorrect}/${targetQ}</b> (Đạt ${targetQ} câu nhận <b>+${fmt(data.rewardConfig.lessonComplete)}</b>)</div>
+    <div style="min-width:150px"><small class="muted">Độ khó</small><select id="mathDifficulty" onchange="mathDifficulty=this.value;nextMathProblem()"><option value="easy" ${mathDifficulty==='easy'?'selected':''}>Dễ</option><option value="medium" ${mathDifficulty==='medium'?'selected':''}>Trung bình</option><option value="hard" ${mathDifficulty==='hard'?'selected':''}>Khó</option></select></div>
    </div>
+   <div class="muted" style="margin:0 0 12px">Thống kê Toán: <b class="positive">Đúng <span id="mathStatCorrect">${data.mathStats?.correct||0}</span></b> · <b class="negative">Sai <span id="mathStatWrong">${data.mathStats?.wrong||0}</span></b> · <b>Hết giờ <span id="mathStatTimeout">${data.mathStats?.timeout||0}</span></b></div>
 
    <div class="quiz-box">
     <div style="display:flex;justify-content:space-between;align-items:center">
-     <span class="badge">${currentMathProblem.category}</span>
+     <span class="badge">${currentMathProblem.category} · ${{easy:'Dễ',medium:'Trung bình',hard:'Khó'}[currentMathProblem.difficulty||mathDifficulty] || 'Dễ'}</span>
      <span class="muted">Mục tiêu: ${targetQ} câu</span>
     </div>
 
@@ -1360,7 +1405,7 @@ function renderMathAcademy(){
   </div>
  `;
 
- if(!mathAnswered){
+ if(!mathAnswered && activeAcademy === 'math'){
   startMathTimer();
   setTimeout(()=>{ const inp = $('mathAnswerInput'); if(inp) inp.focus(); }, 50);
  }
@@ -1370,8 +1415,10 @@ function submitMathAnswer(){
  if(mathAnswered) return;
  const raw = ($('mathAnswerInput').value || '').trim();
  if(raw === ''){ showToast('Hãy nhập kết quả phép tính!'); return; }
+ if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)){ showToast('Chỉ nhập một số hợp lệ, không nhập ký tự hoặc biểu thức!'); return; }
  const userAns = Number(raw);
- if(Number.isNaN(userAns)){ showToast('Vui lòng nhập một số hợp lệ!'); return; }
+ if(!Number.isFinite(userAns) || Math.abs(userAns) > 1e12){ showToast('Giá trị không hợp lệ hoặc vượt giới hạn cho phép!'); return; }
+ if(!currentMathProblem || !Number.isFinite(Number(currentMathProblem.answer))){ showToast('Câu hỏi hiện tại bị lỗi dữ liệu. Hãy chuyển sang câu khác.'); return; }
 
  stopMathTimer();
  mathAnswered = true;
@@ -1383,6 +1430,8 @@ function submitMathAnswer(){
  ensureDailyReset();
 
  if(isCorrect){
+  data.mathStats.correct = (Number(data.mathStats.correct)||0) + 1;
+  const correctStat=$('mathStatCorrect'); if(correctStat) correctStat.textContent=data.mathStats.correct;
   data.dailyState.mathCorrect++;
   data.lifetimeStats.totalMath++;
   mathSessionCorrect++;
@@ -1395,7 +1444,11 @@ function submitMathAnswer(){
    showToast(`✅ Chính xác! (${mathSessionCorrect}/${targetQ} câu để nhận thưởng bài học)`);
    render();
   }
+ }else{
+  data.mathStats.wrong = (Number(data.mathStats.wrong)||0) + 1;
+  const wrongStat=$('mathStatWrong'); if(wrongStat) wrongStat.textContent=data.mathStats.wrong;
  }
+ save();
 
  $('mathExplainArea').innerHTML = `
   <div class="explanation-box">
@@ -1585,13 +1638,21 @@ diplomacy,/dɪˈpləʊməsi/,noun,ngoại giao,Diplomacy prevented the conflict.
     <strong class="gold">+ THÊM TỪNG CÂU HỎI THỦ CÔNG (ENGLISH / MATH)</strong>
     <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px">
      <select id="aq_academy"><option value="english">English Academy</option><option value="math">Math Academy</option></select>
-     <input id="aq_tag" placeholder="Chuyên đề (vd: Thì hiện tại đơn / Đại số)">
+     <input id="aq_tag" placeholder="Chuyên đề / Dạng bài (vd: TOEIC Business / Ma trận)">
+     <select id="aq_difficulty"><option value="easy">Dễ</option><option value="medium" selected>Trung bình</option><option value="hard">Khó</option></select>
     </div>
     <input id="aq_q" placeholder="Nội dung câu hỏi">
-    <input id="aq_opts" placeholder="4 đáp án cách nhau bởi dấu | (cho English) hoặc bỏ trống nếu là số (Math)">
+    <input id="aq_opts" placeholder="4 đáp án cách nhau bởi dấu | (English) hoặc để trống (Math)">
     <input id="aq_ans" placeholder="Index đáp án đúng (0-3 cho English) hoặc Kết quả số (cho Math)">
     <input id="aq_exp" placeholder="Lời giải chi tiết">
     <button class="btn btn-sm" onclick="adminAddQuestion()">LƯU CÂU HỎI</button>
+   </div>
+   <div class="vocab-card" style="margin:14px 0">
+    <strong class="gold">📐 NGÂN HÀNG CÂU HỎI MATH – QUẢN LÝ CRUD</strong>
+    <p class="muted">Câu hỏi tùy chỉnh hỗ trợ dạng số hiện tại. Có thể tạo chuyên đề mới bằng cách nhập tên dạng bài khác.</p>
+    <div style="max-height:360px;overflow:auto">
+     ${(data.customMathQuestions||[]).map(q=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #333;padding:8px 0;flex-wrap:wrap"><div><b>${q.question}</b><div class="muted">${q.category||'Toán'} · ${q.difficulty||'easy'} · Đáp án: ${q.answer} · ${q.active===false?'Đang tắt':'Đang bật'}</div></div><div style="display:flex;gap:5px"><button class="btn btn-sm secondary" onclick="adminToggleMathQuestion('${q.id}')">Bật/Tắt</button><button class="btn btn-sm secondary" onclick="adminEditMathQuestion('${q.id}')">Sửa</button><button class="btn btn-sm danger" onclick="adminDeleteMathQuestion('${q.id}')">Xóa</button></div></div>`).join('') || '<p class="muted">Chưa có câu hỏi Toán tùy chỉnh.</p>'}
+    </div>
    </div>
    <p class="muted">Hiện có <b>${data.englishQuestions.length}</b> câu hỏi English và <b>${(data.customMathQuestions||[]).length}</b> câu hỏi Math tùy chỉnh (cộng với bộ sinh đề tự động).</p>
   `;
@@ -1728,24 +1789,47 @@ function adminAddQuestion(){
  if(acad === 'english'){
   const opts = $('aq_opts').value.split('|').map(s=>s.trim()).filter(Boolean);
   const ans = Number($('aq_ans').value);
-  if(opts.length < 2 || Number.isNaN(ans)){ showToast('Cần nhập các đáp án cách nhau bởi | và chỉ số đáp án đúng!'); return; }
+  if(opts.length !== 4 || !Number.isInteger(ans) || ans < 0 || ans > 3){ showToast('English cần đúng 4 lựa chọn và chỉ số đáp án đúng từ 0 đến 3!'); return; }
   data.englishQuestions.unshift({
    id:'eq_'+Date.now(), type:'mcq', grammar:$('aq_tag').value.trim()||'Tổng hợp',
-   level:'Intermediate', q, options:opts, answer:ans, explain:exp, active:true
+   level:$('aq_difficulty').value, q, options:opts, answer:ans, explain:exp, topic:$('aq_tag').value.trim()||'TOEIC tổng hợp', active:true
   });
  }else{
-  const ansNum = Number($('aq_ans').value);
-  if(Number.isNaN(ansNum)){ showToast('Đáp án Toán phải là số!'); return; }
+  const ansRaw = $('aq_ans').value.trim();
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(ansRaw) || !Number.isFinite(Number(ansRaw))){ showToast('Đáp án Toán phải là một số hợp lệ!'); return; }
   if(!Array.isArray(data.customMathQuestions)) data.customMathQuestions = [];
   data.customMathQuestions.unshift({
-   category:$('aq_tag').value.trim()||'Toán nâng cao',
-   question:q, answer:ansNum, steps:exp, active:true
+   id:'mq_'+Date.now(), type:'numeric', difficulty:$('aq_difficulty').value, category:$('aq_tag').value.trim()||'Toán nâng cao',
+   question:q, answer:Number(ansRaw), steps:exp, active:true
   });
  }
  logAdminAudit(`Thêm câu hỏi mới vào ${acad}`);
  save();
  renderAdminPanel();
  showToast('✅ Đã xuất bản câu hỏi mới!');
+}
+
+function adminToggleMathQuestion(id){
+ const q=(data.customMathQuestions||[]).find(x=>x.id===id); if(!q)return;
+ q.active=q.active===false; save(); renderAdminPanel();
+}
+function adminDeleteMathQuestion(id){
+ const q=(data.customMathQuestions||[]).find(x=>x.id===id); if(!q)return;
+ if(!confirm('Xóa câu hỏi Toán này?'))return;
+ data.customMathQuestions=data.customMathQuestions.filter(x=>x.id!==id); save(); renderAdminPanel();
+}
+function adminEditMathQuestion(id){
+ const q=(data.customMathQuestions||[]).find(x=>x.id===id); if(!q)return;
+ const question=prompt('Nội dung câu hỏi:',q.question); if(question===null)return;
+ const answer=prompt('Đáp án số:',String(q.answer)); if(answer===null)return;
+ const steps=prompt('Lời giải từng bước:',q.steps||''); if(steps===null)return;
+ const category=prompt('Dạng bài / chuyên đề:',q.category||'Toán'); if(category===null)return;
+ const difficulty=prompt('Độ khó: easy / medium / hard',q.difficulty||'medium'); if(difficulty===null)return;
+ if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(answer.trim()) || !Number.isFinite(Number(answer)) || !question.trim() || !steps.trim() || !category.trim() || !['easy','medium','hard'].includes(difficulty)){
+  showToast('Dữ liệu sửa không hợp lệ.'); return;
+ }
+ Object.assign(q,{question:question.trim(),answer:Number(answer),steps:steps.trim(),category:category.trim(),difficulty});
+ save(); renderAdminPanel(); showToast('Đã cập nhật câu hỏi Toán.');
 }
 
 function saveMathAdminConfig(){
@@ -2039,7 +2123,7 @@ function exportBackup(){
  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
  const a = document.createElement('a');
  a.href = URL.createObjectURL(blob);
- a.download = `royal-dice-v2.1-backup-${todayKey()}.json`;
+ a.download = `royal-dice-v2.2-backup-${todayKey()}.json`;
  a.click();
 }
 
@@ -2063,7 +2147,7 @@ function importBackup(e){
 
 function resetAll(){
  if(busy) return;
- if(!confirm('Bạn có chắc muốn xóa toàn bộ tiến trình V2.1?')) return;
+ if(!confirm('Bạn có chắc muốn xóa toàn bộ tiến trình V2.2?')) return;
  data = JSON.parse(JSON.stringify(initial));
  $('d1').textContent = '?';
  $('d2').textContent = '?';
