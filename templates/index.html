@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROYAL DICE V2.1 — PYTHON EDITION</title>
+<title>ROYAL DICE V2.2 — PYTHON EDITION</title>
 <!-- NỐI FILE CSS TỪ THƯ MỤC static/style.css -->
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
- <div class="logo">ROYAL DICE<small>V2.1 VIP &amp; ACADEMY</small></div>
+ <div class="logo">ROYAL DICE<small>V2.2 VIP &amp; ACADEMY</small></div>
  <div class="nav">
   <button class="active" onclick="showPage('home',this)">⌂ Tổng quan</button>
   <button onclick="showPage('game',this)">🎲 Bàn Tài Xỉu</button>
@@ -20,7 +20,7 @@
   <button class="quest-nav" onclick="showPage('quest',this)">📚 DAILY QUEST</button>
   <button id="adminNavBtn" style="display:none;color:#ffd27d" onclick="showPage('admin',this)">🛡️ ROYAL ADMIN</button>
  </div>
- <div class="sidebar-footer">ROYAL DICE V2.1<br>UNIFIED $ ECONOMY</div>
+ <div class="sidebar-footer">ROYAL DICE V2.2<br>UNIFIED $ ECONOMY</div>
 </aside>
 
 <main class="main">
@@ -183,7 +183,7 @@
  </div>
 </section>
 
-<!-- DAILY QUEST & ACADEMIES (V2.1) -->
+<!-- DAILY QUEST & ACADEMIES (V2.2) -->
 <section class="page" id="quest">
  <div class="sec-banner">
   🛡️ <b>Chế độ kiến trúc V2.1:</b> Toàn bộ phần thưởng sử dụng đơn vị duy nhất <b>$</b> và cộng trực tiếp vào <code>data.balance</code>. Giao dịch được gắn <code>txId</code> chống nhận lặp. Để chống gian lận tuyệt đối ở môi trường thực tế, hãy kết nối Backend API (xem hướng dẫn cuối trang).
