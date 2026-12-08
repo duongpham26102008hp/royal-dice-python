@@ -180,7 +180,7 @@ def api_upload_docx():
     raw_text = "\n".join(chunks)
     questions = parse_english_exam_text(raw_text, uploaded.filename)
     return jsonify({"ok": True, "count": len(questions), "questions": questions})
-init_db()
+
 
 if __name__ == "__main__":
     init_db()
