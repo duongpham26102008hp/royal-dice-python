@@ -449,3 +449,24 @@ tr.me td{color:var(--gold2);font-weight:bold}
  table{font-size:11px}
  th,td{padding:10px 5px}
 }
+
+
+/* ===== PROFIT / LOSS CHART ===== */
+.profit-chart-legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;margin:0 0 12px}
+.profit-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.profit-dot{background:#268fff}.loss-dot{background:#ef5350}
+.profit-chart{width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 2px 8px;scrollbar-width:thin}
+.profit-chart-track{display:flex;align-items:stretch;gap:7px;min-width:max-content}
+.profit-chart-item{width:42px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.profit-bar-area{height:184px;width:100%;position:relative;border-bottom:1px solid #596171;background:linear-gradient(to bottom,transparent 49.7%,#687080 49.7%,#687080 50.3%,transparent 50.3%);border-radius:4px 4px 0 0}
+.profit-bar{position:absolute;left:8px;right:8px;border-radius:4px 4px 2px 2px;min-height:3px;cursor:help;transition:filter .15s,transform .15s}
+.profit-bar:hover{filter:brightness(1.3);transform:scaleX(1.15);z-index:2;box-shadow:0 0 12px currentColor}
+.profit-bar.is-profit{background:#268fff;color:#268fff}
+.profit-bar.is-loss{background:#ef5350;color:#ef5350;border-radius:2px 2px 4px 4px}
+.profit-bar.is-zero{background:#89909d;color:#89909d}
+.profit-chart-label{font-size:10px;font-weight:800;letter-spacing:.3px;color:#e4e8ef}
+.profit-chart-index{font-size:9px;color:#7f8795}
+.chart-empty{padding:28px 8px;text-align:center}
+.chart-footnote{font-size:11px;margin:8px 0 0}
+@media(max-width:550px){.profit-bar-area{height:150px}.profit-chart-item{width:36px}.profit-bar{left:7px;right:7px}.profit-chart-legend{gap:10px}}
